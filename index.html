@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Power Tool 6798</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg-dark: #0a0a0a;
+        --bg-card: rgba(255, 255, 255, 0.07);
+        --bg-card-hover: rgba(255, 255, 255, 0.12);
+        --text-primary: #e0e0e0;
+        --accent: #4e9aff;
+        --border-radius: 12px;
+        --transition: 0.3s ease;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{
+        font-family: 'Inter', sans-serif;
+        background:#0a0a0a;
+        color:var(--text-primary);
+        min-height:100vh;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        background-image: radial-gradient(at 20% 20%, #1e1e2f 0%, #0a0a0a 70%);
+    }
+    header, footer{
+        width:100%;
+        max-width:1200px;
+        padding:10px 20px;
+        display:flex;
+        justify-content:center;
+    }
+    #ad-slot-top, #ad-slot-bottom{
+        width:100%;
+        max-width:970px;
+        height:90px;
+        background:rgba(255,255,255,0.05);
+        border:1px dashed var(--accent);
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        color:#777;
+        font-size:0.9rem;
+        margin:10px 0;
+        border-radius:var(--border-radius);
+    }
+    main{
+        flex:1;
+        width:100%;
+        max-width:900px;
+        padding:20px;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        gap:20px;
+    }
+    .card{
+        background:var(--bg-card);
+        border-radius:var(--border-radius);
+        backdrop-filter:blur(12px);
+        -webkit-backdrop-filter:blur(12px);
+        padding:30px;
+        width:100%;
+        max-width:800px;
+        box-shadow:0 8px 32px 0 rgba(0,0,0,0.37);
+        transition:background var(--transition), transform var(--transition);
+    }
+    .card:hover{
+        background:var(--bg-card-hover);
+        transform:translateY(-4px);
+    }
+    h1{
+        font-weight:600;
+        font-size:2rem;
+        text-align:center;
+        margin-bottom:10px;
+        color:var(--accent);
+    }
+    textarea{
+        width:100%;
+        min-height:120px;
+        resize:vertical;
+        border:none;
+        outline:none;
+        border-radius:8px;
+        padding:12px;
+        background:rgba(255,255,255,0.08);
+        color:var(--text-primary);
+        font-family:inherit;
+        font-size:1rem;
+        transition:background var(--transition);
+    }
+    textarea:focus{
+        background:rgba(255,255,255,0.12);
+    }
+    .controls{
+        display:flex;
+        flex-wrap:wrap;
+        gap:12px;
+        margin-top:10px;
+        align-items:center;
+    }
+    select, button{
+        padding:10px 16px;
+        border:none;
+        border-radius:8px;
+        background:var(--bg-card);
+        color:var(--text-primary);
+        font-size:1rem;
+        cursor:pointer;
+        transition:background var(--transition), color var(--transition);
+    }
+    select:hover, button:hover{
+        background:var(--bg-card-hover);
+    }
+    button{
+        background:var(--accent);
+        color:#fff;
+    }
+    button:disabled{
+        opacity:0.5;
+        cursor:not-allowed;
+    }
+    .output{
+        margin-top:15px;
+        min-height:80px;
+        background:rgba(255,255,255,0.06);
+        border-radius:8px;
+        padding:12px;
+        font-size:1rem;
+        white-space:pre-wrap;
+        word-break:break-word;
+        transition:background var(--transition);
+    }
+    .output.loading{
+        position:relative;
+        color:transparent;
+    }
+    .output.loading::after{
+        content:"Processing...";
+        position:absolute;
+        inset:0;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        color:#888;
+        font-style:italic;
+    }
+    @media (max-width:600px){
+        h1{font-size:1.6rem;}
+        .card{padding:20px;}
+        textarea{min-height:100px;}
+    }
+</style>
+</head>
+<body>
+<header>
+    <div id="ad-slot-top">[Ad Slot Top - 970x90]</div>
+</header>
+
+<main>
+    <div class="card">
+        <h1>AI Power Tool 6798</h1>
+        <textarea id="inputText" placeholder="Enter your text here..."></textarea>
+        <div class="controls">
+            <select id="actionSelect">
+                <option value="uppercase">Uppercase</option>
+                <option value="lowercase">Lowercase</option>
+                <option value="reverse">Reverse</option>
+                <option value="sentencecase">Sentence case</option>
+            </select>
+            <button id="processBtn">Process</button>
+        </div>
+        <div id="output" class="output"></div>
+    </div>
+</main>
+
+<footer>
+    <div id="ad-slot-bottom">[Ad Slot Bottom - 970x90]</div>
+</footer>
+
+<script>
+(() => {
+    const input = document.getElementById('inputText');
+    const actionSelect = document.getElementById('actionSelect');
+    const processBtn = document.getElementById('processBtn');
+    const outputDiv = document.getElementById('output');
+
+    const transformations = {
+        uppercase: txt => txt.toUpperCase(),
+        lowercase: txt => txt.toLowerCase(),
+        reverse: txt => txt.split('').reverse().join(''),
+        sentencecase: txt => txt.replace(/(^\\s*\\w|[.!?]\\s*\\w)/g, match => match.toUpperCase())
+    };
+
+    const simulateAI = (text, action) => {
+        return new Promise(resolve => {
+            setTimeout(() => {
+                const fn = transformations[action] || (x=>x);
+                resolve(fn(text));
+            }, 1400);
+        });
+    };
+
+    processBtn.addEventListener('click', async () => {
+        const raw = input.value.trim();
+        if (!raw) {
+            outputDiv.textContent = "⚠️ Please enter some text.";
+            return;
+        }
+        const action = actionSelect.value;
+        processBtn.disabled = true;
+        outputDiv.classList.add('loading');
+        outputDiv.textContent = "";
+        try {
+            const result = await simulateAI(raw, action);
+            outputDiv.textContent = result;
+        } catch (e) {
+            outputDiv.textContent = "❌ Something went wrong.";
+        } finally {
+            outputDiv.classList.remove('loading');
+            processBtn.disabled = false;
+        }
+    });
+
+    // Optional: auto-resize textarea height
+    input.addEventListener('input', () => {
+        input.style.height = 'auto';
+        input.style.height = (input.scrollHeight) + 'px';
+    });
+})();
+</script>
+</body>
+</html>
